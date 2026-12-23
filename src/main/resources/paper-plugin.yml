@@ -1,0 +1,83 @@
+name: HMCCMannequins
+version: "${project.version}"
+main: com.hibiscusmc.hmccmannequins.HMCCMannequins
+loader: com.hibiscusmc.hmccmannequins.HMCCMannequinsLoader
+api-version: "${serverVersion}"
+authors:
+  - Sqlace
+description: Placeable mannequins that wear cosmetics from HMCCosmetics.
+
+dependencies:
+  server:
+    HibiscusCommons:
+      load: BEFORE
+      required: true
+      join-classpath: true
+
+    HMCCosmetics:
+      load: BEFORE
+      required: true
+      join-classpath: true
+
+permissions:
+  hmccmannequins.*:
+    description: Everything.
+    default: false
+    children:
+      hmccmannequins.admin: true
+  hmccmannequins.admin:
+    description: Edit, pick up and manage every mannequin, ignore limits and use every command.
+    default: op
+    children:
+      hmccmannequins.use: true
+      hmccmannequins.place: true
+      hmccmannequins.limit.unlimited: true
+      hmccmannequins.type.*: true
+      hmccmannequins.commands.give: true
+      hmccmannequins.commands.trust: true
+      hmccmannequins.commands.untrust: true
+      hmccmannequins.commands.trusted: true
+      hmccmannequins.commands.info: true
+      hmccmannequins.commands.remove: true
+      hmccmannequins.commands.equip: true
+      hmccmannequins.commands.unequip: true
+      hmccmannequins.commands.skin: true
+      hmccmannequins.commands.list: true
+      hmccmannequins.commands.list.others: true
+      hmccmannequins.commands.reload: true
+  hmccmannequins.use:
+    description: Edit mannequins you own or are trusted on.
+    default: true
+  hmccmannequins.place:
+    description: Place mannequins.
+    default: true
+  hmccmannequins.limit.unlimited:
+    description: Place any number of mannequins.
+    default: false
+  hmccmannequins.type.*:
+    description: Use every mannequin type. Each type also has hmccmannequins.type.<id>.
+    default: op
+  hmccmannequins.commands.give:
+    default: op
+  hmccmannequins.commands.trust:
+    default: true
+  hmccmannequins.commands.untrust:
+    default: true
+  hmccmannequins.commands.trusted:
+    default: true
+  hmccmannequins.commands.info:
+    default: true
+  hmccmannequins.commands.remove:
+    default: op
+  hmccmannequins.commands.equip:
+    default: op
+  hmccmannequins.commands.unequip:
+    default: op
+  hmccmannequins.commands.skin:
+    default: op
+  hmccmannequins.commands.list:
+    default: true
+  hmccmannequins.commands.list.others:
+    default: op
+  hmccmannequins.commands.reload:
+    default: op
